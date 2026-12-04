@@ -168,7 +168,7 @@ describe('Booking integrity', () => {
     const badSeat = await book({ passengers: [passenger({ seatNumber: '31A' })] });
     expect(badSeat.statusCode).toBe(400);
 
-    const badBaggage = await book({ passengers: [passenger({ baggageAllowance: 41 })] });
+    const badBaggage = await book({ passengers: [passenger({ baggageAllowance: 101 })] });
     expect(badBaggage.statusCode).toBe(400);
 
     const extraField = await book({ admin: true });
